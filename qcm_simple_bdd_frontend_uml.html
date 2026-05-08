@@ -1,0 +1,209 @@
+
+<style>
+  :root {
+    --font-sans: 'Inter', 'Segoe UI', sans-serif;
+    --color-background: #F4F7FB;
+    --color-background-primary: #FFFFFF;
+    --color-background-secondary: #F2F6FA;
+    --color-border-secondary: #D9E2EF;
+    --color-border-tertiary: #E3E9F4;
+    --color-text-primary: #102A43;
+    --color-text-secondary: #486581;
+    --border-radius-sm: 10px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #EAF4FF 0%, #F8FBFF 100%);
+    color: var(--color-text-primary);
+    padding: 24px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1rem; }
+  .header {
+    padding: 1.5rem 1.5rem 1.25rem;
+    border-radius: var(--border-radius-lg);
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(15,54,90,0.08);
+    box-shadow: 0 24px 60px rgba(15,54,90,0.08);
+    margin-bottom: 1rem;
+  }
+  .header h2 { font-size: 28px; font-weight: 700; color: var(--color-text-primary); }
+  .header p { font-size: 15px; color: var(--color-text-secondary); margin-top: 8px; }
+  .hint { font-size: 13px; color: #5A7184; margin-top: 10px; }
+  .progress-bg { height: 8px; background: var(--color-background-secondary); border-radius: 999px; margin: 16px 0 8px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; background: linear-gradient(90deg, #185FA5, #3B82F6); box-shadow: 0 8px 16px rgba(24,95,165,0.12); }
+  .counter { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 1rem; }
+  .qcard { background: var(--color-background-primary); border: 1px solid rgba(15,54,90,0.08); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 18px 36px rgba(15,54,90,0.06); }
+  .qnum { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .qtxt { font-size: 16px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 18px; line-height: 1.6; }
+  .cat-tag { display: inline-block; font-size: 11px; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; font-weight: 600; letter-spacing: 0.01em; }
+  .cat-bdr { background: #E6F1FB; color: #0C447C; }
+  .cat-bdnr { background: #EAF3DE; color: #27500A; }
+  .cat-fe { background: #EEEDFE; color: #3C3489; }
+  .cat-uml { background: #FAEEDA; color: #633806; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--border-radius-md); border: 1px solid transparent; margin-bottom: 10px; cursor: pointer; transition: transform 0.16s, background 0.16s, border-color 0.16s; font-size: 14px; color: var(--color-text-primary); background: #FFFFFF; box-shadow: 0 10px 18px rgba(15,54,90,0.04); }
+  .opt:hover { background: #F4FAFF; transform: translateY(-1px); }
+  .opt.selected { border-color: #185FA5; background: #E6F1FB; color: #0C447C; }
+  .opt.correct { border-color: #0F6E56; background: #E1F5EE; color: #085041; }
+  .opt.wrong { border-color: #993C1D; background: #FAECE7; color: #712B13; }
+  .opt-letter { font-size: 11px; font-weight: 600; width: 26px; height: 26px; border-radius: 50%; border: 1px solid currentColor; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feedback { font-size: 13px; margin-top: 12px; padding: 12px 14px; border-radius: var(--border-radius-md); line-height: 1.6; }
+  .feedback.ok { background: #E1F5EE; color: #085041; }
+  .feedback.ko { background: #FAECE7; color: #712B13; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: var(--border-radius-md); border: 1px solid transparent; background: #FFFFFF; color: var(--color-text-primary); font-size: 14px; cursor: pointer; transition: background 0.18s, transform 0.18s, border-color 0.18s; box-shadow: 0 10px 18px rgba(15,54,90,0.05); }
+  .btn:hover { background: #EEF6FF; transform: translateY(-1px); }
+  .btn-p { background: #185FA5; color: #F8FAFF; border-color: #185FA5; box-shadow: 0 18px 30px rgba(24,95,165,0.16); }
+  .btn-p:hover { background: #0C447C; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.5rem; justify-content: flex-end; }
+  .score-wrap { background: var(--color-background-primary); border: 1px solid rgba(15,54,90,0.08); border-radius: var(--border-radius-lg); padding: 2rem; text-align: center; box-shadow: 0 24px 60px rgba(15,54,90,0.08); }
+  .score-big { font-size: 52px; font-weight: 700; color: #185FA5; }
+  .score-sub { font-size: 16px; color: var(--color-text-secondary); margin-top: 6px; }
+  .score-msg { font-size: 15px; color: var(--color-text-primary); margin: 1rem 0 1.5rem; }
+  .stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .stat-box { padding: 14px 22px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); text-align: center; min-width: 90px; }
+  .stat-val { font-size: 22px; font-weight: 700; }
+  .stat-lbl { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; }
+  .theme-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; text-align: left; }
+  .theme-row { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+  .theme-name { font-size: 12px; margin-bottom: 6px; }
+  .theme-score { font-size: 15px; font-weight: 600; color: var(--color-text-primary); }
+</style>
+
+<div class="wrap">
+  <div class="header" style="margin-bottom:.5rem">
+    <h2>QCM — BDD, Frontend & UML</h2>
+    <p>20 questions simples · 4 thèmes</p>
+    <div class="progress-bg"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    <p class="counter" id="ctr">0 / 20 répondues</p>
+    <p class="hint">Répondez à toutes les questions puis affichez votre score final avec le pourcentage de réussite.</p>
+  </div>
+  <div id="quiz"></div>
+  <div id="result" style="display:none"></div>
+  <div id="gactions" class="actions" style="display:none">
+    <button class="btn btn-p" onclick="showScore()"><i class="ti ti-chart-bar" aria-hidden="true"></i> Afficher le résultat</button>
+    <button class="btn" onclick="restart()"><i class="ti ti-refresh" aria-hidden="true"></i> Recommencer</button>
+  </div>
+</div>
+
+<script>
+const Q = [
+  { cat:"BDD Relationnelle", tag:"cat-bdr", q:"Quel mot utilise-t-on pour lire des données dans une base SQL ?", opts:["SELECT","DELETE","INSERT","UPDATE"], ans:0, exp:"SELECT permet de lire et afficher des données dans une table." },
+  { cat:"BDD Relationnelle", tag:"cat-bdr", q:"Comment appelle-t-on le champ qui identifie de façon unique chaque ligne d'une table ?", opts:["Clé primaire","Clé étrangère","Index","Colonne"], ans:0, exp:"La clé primaire (PRIMARY KEY) est unique pour chaque ligne. Pas deux lignes ne peuvent avoir la même valeur." },
+  { cat:"BDD Relationnelle", tag:"cat-bdr", q:"Lequel de ces logiciels est une base de données relationnelle ?", opts:["MySQL","MongoDB","Redis","Firebase"], ans:0, exp:"MySQL est une base de données relationnelle classique. MongoDB et Redis sont des bases NoSQL." },
+  { cat:"BDD Relationnelle", tag:"cat-bdr", q:"À quoi sert le mot-clé WHERE en SQL ?", opts:["Filtrer les résultats","Trier les résultats","Compter les lignes","Supprimer une table"], ans:0, exp:"WHERE permet de filtrer les lignes : par exemple SELECT * FROM users WHERE age > 18." },
+  { cat:"BDD Relationnelle", tag:"cat-bdr", q:"Comment appelle-t-on le lien entre deux tables dans une BDD relationnelle ?", opts:["Jointure","Fusion","Lien hypertexte","Héritage"], ans:0, exp:"Une jointure (JOIN) combine les données de deux tables en utilisant un champ commun." },
+  { cat:"BDD Non Relationnelle", tag:"cat-bdnr", q:"Qu'est-ce qu'une base de données NoSQL ?", opts:["Une base qui ne stocke pas les données en tableaux","Un langage de programmation","Un type de réseau","Un serveur web"], ans:0, exp:"NoSQL désigne des bases qui stockent les données autrement qu'en tables : documents, clé-valeur, graphe, etc." },
+  { cat:"BDD Non Relationnelle", tag:"cat-bdnr", q:"Quel est l'exemple le plus connu de base de données NoSQL orientée documents ?", opts:["MongoDB","MySQL","Oracle","SQLite"], ans:0, exp:"MongoDB stocke les données sous forme de documents JSON, c'est la base NoSQL la plus utilisée." },
+  { cat:"BDD Non Relationnelle", tag:"cat-bdnr", q:"Dans quel format MongoDB stocke-t-il ses données ?", opts:["JSON","CSV","XML","SQL"], ans:0, exp:"MongoDB utilise le format JSON (ou BSON en interne) pour stocker ses documents." },
+  { cat:"BDD Non Relationnelle", tag:"cat-bdnr", q:"Quelle est la principale différence entre SQL et NoSQL ?", opts:["SQL utilise des tables, NoSQL utilise d'autres structures","SQL est plus récent que NoSQL","NoSQL ne peut pas stocker du texte","SQL ne fonctionne que sur Windows"], ans:0, exp:"Les BDD SQL organisent les données en tables avec des colonnes fixes. NoSQL est plus flexible dans la structure." },
+  { cat:"BDD Non Relationnelle", tag:"cat-bdnr", q:"Quel type de base NoSQL est idéal pour stocker des paires simple comme nom = valeur ?", opts:["Clé-valeur","Orientée documents","Orientée graphe","Orientée colonnes"], ans:0, exp:"Les bases clé-valeur (ex: Redis) stockent des données très simplement sous la forme clé → valeur." },
+  { cat:"Frontend", tag:"cat-fe", q:"Quel langage donne la mise en forme visuelle (couleurs, tailles) d'une page web ?", opts:["CSS","HTML","JavaScript","PHP"], ans:0, exp:"CSS (Cascading Style Sheets) s'occupe de l'apparence : couleurs, polices, marges, etc." },
+  { cat:"Frontend", tag:"cat-fe", q:"Quelle balise HTML crée un bouton cliquable ?", opts:["<button>","<click>","<input>","<a>"], ans:0, exp:"La balise <button> crée un bouton. La balise <a> crée un lien, pas un bouton." },
+  { cat:"Frontend", tag:"cat-fe", q:"Que fait JavaScript sur une page web ?", opts:["Il rend la page interactive","Il définit la structure","Il gère le style","Il stocke les données"], ans:0, exp:"JavaScript ajoute de l'interactivité : boutons qui réagissent, formulaires dynamiques, animations, etc." },
+  { cat:"Frontend", tag:"cat-fe", q:"Qu'est-ce que React ?", opts:["Une bibliothèque JavaScript pour créer des interfaces","Un langage de programmation","Un serveur web","Une base de données"], ans:0, exp:"React est une bibliothèque JavaScript créée par Meta pour construire des interfaces utilisateur par composants." },
+  { cat:"Frontend", tag:"cat-fe", q:"Qu'est-ce que le responsive design ?", opts:["Un site qui s'adapte à la taille de l'écran","Un site très rapide","Un design en noir et blanc","Un site sans images"], ans:0, exp:"Le responsive design adapte automatiquement l'affichage du site selon que l'on est sur mobile, tablette ou ordinateur." },
+  { cat:"UML", tag:"cat-uml", q:"À quoi sert l'UML ?", opts:["Modéliser et représenter un logiciel avant de le coder","Écrire du code plus vite","Créer des bases de données","Dessiner des logos"], ans:0, exp:"L'UML (Unified Modeling Language) est un outil de conception pour représenter visuellement un système logiciel." },
+  { cat:"UML", tag:"cat-uml", q:"Quel diagramme UML montre ce qu'un utilisateur peut faire avec un système ?", opts:["Diagramme de cas d'utilisation","Diagramme de classes","Diagramme de séquence","Diagramme d'état"], ans:0, exp:"Le diagramme de cas d'utilisation (use case) montre les fonctionnalités du système vues par l'utilisateur." },
+  { cat:"UML", tag:"cat-uml", q:"Dans un diagramme de classes, que représente une classe ?", opts:["Un modèle d'objet avec ses attributs et méthodes","Une page web","Une table SQL","Un utilisateur"], ans:0, exp:"Une classe UML représente un type d'objet avec ses caractéristiques (attributs) et ses actions (méthodes)." },
+  { cat:"UML", tag:"cat-uml", q:"Que montre un diagramme de séquence ?", opts:["L'ordre des messages échangés entre objets","La structure des classes","Les cas d'utilisation","Les couleurs de l'interface"], ans:0, exp:"Le diagramme de séquence montre qui parle à qui et dans quel ordre, comme une conversation entre objets." },
+  { cat:"UML", tag:"cat-uml", q:"Que signifie l'héritage dans un diagramme de classes UML ?", opts:["Une classe enfant reprend les propriétés d'une classe parent","Deux classes sont identiques","Une classe est supprimée","Une classe contient une autre"], ans:0, exp:"L'héritage permet à une classe enfant de réutiliser les attributs et méthodes de sa classe parent (ex: Chien hérite d'Animal)." },
+];
+
+let answers = new Array(20).fill(null);
+let revealed = new Array(20).fill(false);
+const L = ['A','B','C','D'];
+
+function updateProg() {
+  const done = answers.filter(a=>a!==null).length;
+  document.getElementById('prog').style.width = (done/20*100)+'%';
+  document.getElementById('ctr').textContent = done+' / 20 répondues';
+}
+
+function render() {
+  const area = document.getElementById('quiz');
+  area.innerHTML = '';
+  Q.forEach((q,qi) => {
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    let opts = '';
+    q.opts.forEach((o,oi) => {
+      let cls = 'opt';
+      if(revealed[qi]) {
+        if(oi===q.ans) cls+=' correct';
+        else if(oi===answers[qi] && answers[qi]!==q.ans) cls+=' wrong';
+      } else if(answers[qi]===oi) cls+=' selected';
+      opts+=`<div class="${cls}" data-qi="${qi}" data-oi="${oi}"><span class="opt-letter">${L[oi]}</span>${o}</div>`;
+    });
+    let fb='', btn='';
+    if(revealed[qi]) {
+      const ok = answers[qi]===q.ans;
+      fb=`<div class="feedback ${ok?'ok':'ko'}"><i class="ti ti-${ok?'check':'x'}" aria-hidden="true"></i> ${ok?'Correct !':'Incorrect.'} ${q.exp}</div>`;
+    }
+    if(answers[qi]!==null && !revealed[qi]) {
+      btn=`<button class="btn btn-p" style="margin-top:10px" onclick="reveal(${qi})"><i class="ti ti-eye" aria-hidden="true"></i> Voir la réponse</button>`;
+    }
+    card.innerHTML=`<span class="cat-tag ${q.tag}">${q.cat}</span><div class="qnum">Question ${qi+1} sur 20</div><div class="qtxt">${q.q}</div>${opts}${fb}${btn}`;
+    area.appendChild(card);
+  });
+  updateProg();
+  document.querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const qi=+el.dataset.qi, oi=+el.dataset.oi;
+      if(revealed[qi]) return;
+      answers[qi]=oi;
+      render();
+    });
+  });
+  checkDone();
+}
+
+function reveal(qi) { revealed[qi]=true; render(); }
+
+function checkDone() {
+  const finished = answers.every(a => a !== null);
+  document.getElementById('gactions').style.display = finished ? 'flex' : 'none';
+}
+
+function showScore() {
+  const score = Q.reduce((s,q,i)=>s+(answers[i]===q.ans?1:0),0);
+  const pct = Math.round(score/20*100);
+  const msg = pct>=80?'Excellent ! Tu maîtrises bien les 4 thèmes.':pct>=60?'Bien joué ! Quelques points à revoir.':pct>=40?'Pas mal. Continue à apprendre les bases.':'Continue, tu vas progresser !';
+  const themes=[{name:'BDD Relationnelle',tag:'cat-bdr'},{name:'BDD Non Relationnelle',tag:'cat-bdnr'},{name:'Frontend',tag:'cat-fe'},{name:'UML',tag:'cat-uml'}];
+  let themeHtml='';
+  themes.forEach(t=>{
+    const qs=Q.filter(q=>q.cat===t.name);
+    const correct=qs.reduce((s,q)=>{const gi=Q.indexOf(q);return s+(answers[gi]===q.ans?1:0);},0);
+    themeHtml+=`<div class="theme-row"><div class="theme-name"><span class="cat-tag ${t.tag}">${t.name}</span></div><div class="theme-score">${correct} / ${qs.length}</div></div>`;
+  });
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('gactions').style.display='none';
+  const res=document.getElementById('result');
+  res.style.display='block';
+  res.innerHTML=`<div class="score-wrap">
+    <div class="score-big">${score}/20</div>
+    <div class="score-sub">${pct}% de bonnes réponses</div>
+    <div class="score-msg">${msg}</div>
+    <div class="stats">
+      <div class="stat-box"><div class="stat-val" style="color:#0F6E56">${score}</div><div class="stat-lbl">Correctes</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:#993C1D">${20-score}</div><div class="stat-lbl">Incorrectes</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:#185FA5">${pct}%</div><div class="stat-lbl">Score</div></div>
+    </div>
+    <div style="font-size:14px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;text-align:left;">Résultats par thème</div>
+    <div class="theme-stats">${themeHtml}</div>
+    <button class="btn" onclick="restart()"><i class="ti ti-refresh" aria-hidden="true"></i> Recommencer</button>
+  </div>`;
+}
+
+function restart() {
+  answers=new Array(20).fill(null);
+  revealed=new Array(20).fill(false);
+  document.getElementById('quiz').style.display='block';
+  document.getElementById('result').style.display='none';
+  render();
+}
+
+render();
+</script>
